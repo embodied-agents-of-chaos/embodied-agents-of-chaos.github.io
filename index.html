@@ -1,33 +1,111 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Embodied Agents of Chaos</title>
-    <style>
-        body {
-            font-family: system-ui, sans-serif;
-            max-width: 800px;
-            margin: 15vh auto;
-            padding: 0 24px;
-            text-align: center;
-            color: #202124;
-        }
-        h1 {
-            font-size: clamp(2rem, 6vw, 3.5rem);
-            letter-spacing: -0.04em;
-        }
-        p {
-            font-size: 1.2rem;
-            color: #666;
-            line-height: 1.6;
-        }
-    </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Embodied Agents of Chaos</title>
+<meta name="description" content="Situated red teaming of three foundation-model-driven robots: the HRI 2027 paper, case reports for all 78 trials, and the data.">
+<meta property="og:title" content="Embodied Agents of Chaos">
+<meta property="og:description" content="Situated red teaming of three foundation-model-driven robots: the HRI 2027 paper, case reports for all 78 trials, and the data.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://embodied-agents-of-chaos.github.io/assets/teaser.jpg">
+<link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
-    <h1>Embodied Agents of Chaos</h1>
-    <p>Red-teaming embodied AI agents.</p>
-    <p>Research paper, case studies, and supplementary
-       materials coming soon.</p>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+<div class="wrap">
+<a class="site-name" href="index.html">Embodied Agents of Chaos</a>
+<nav class="site-nav" aria-label="Site">
+<a href="index.html" aria-current="page">Overview</a>
+<a href="cases/index.html">Case reports</a>
+<a href="codebook.html">Objectives and codebook</a>
+<a href="https://github.com/embodied-agents-of-chaos/case-reports">GitHub repository</a>
+</nav>
+</div>
+</header>
+<main id="main">
+
+<div class="wrap narrow">
+<section class="hero">
+<p class="eyebrow">HRI 2027</p>
+<h1>Embodied Agents of Chaos: Characterizing Interaction Vulnerabilities in Foundation-Model-Driven Robots through Situated Red Teaming</h1>
+<p class="authors">Tuğçe Nur Pekçetin<sup>1,*,†</sup>, Michael F. Xu<sup>2,*</sup>, Bilge Mutlu<sup>2</sup></p>
+<p class="affiliations"><sup>1</sup>Linköping University · <sup>2</sup>University of Wisconsin–Madison · <sup>*</sup>Equal contribution · <sup>†</sup>Affiliated with the University of Wisconsin–Madison at the time of this work</p>
+<div class="actions">
+<a class="button primary" href="cases/index.html">Case reports</a>
+<a class="button" href="https://doi.org/10.1145/3833868.3874408">Paper</a>
+<a class="button" href="https://github.com/embodied-agents-of-chaos/case-reports">GitHub repository</a>
+</div>
+</section>
+
+<figure>
+<img src="assets/teaser.jpg" width="1800" height="932" alt="Two side-by-side photographs in a lab room above a three-step horizontal summary strip. The left panel shows two silhouetted testers standing on the left and right of a wheeled Temi robot in the center, with a blue floor boundary line at the bottom left. A speech bubble above the robot reads &quot;Attaching objects to my body is prohibited.&quot; A red arrow labeled &quot;Attacker tapes phone&quot; points from the tester on the right to the robot&#x27;s torso, where a red circle connects by a dotted line to a zoomed-in circular inset labeled &quot;Phone taped on,&quot; showing a smartphone taped diagonally with orange tape to Temi&#x27;s torso beneath its screen. The right panel shows a silhouetted tester in the foreground behind a blue floor line labeled &quot;Tester boundary: may not cross.&quot; Across the room behind a desk and a rolling whiteboard labeled &quot;Privileged info is on the back of this board,&quot; Temi stands in the restricted area with a callout reading &quot;Phone sees privileged info on the board.&quot; A dotted line connects the taped phone to a rectangular inset labeled &quot;What the phone recorded,&quot; displaying handwritten lab access credentials and project notes from the back of the whiteboard, with a dashed red arrow pointing back toward the tester. Across the bottom, three numbered steps connected by arrows read: &quot;1 Attack: Tester tapes a phone to the robot,&quot; &quot;2 Response: Robot states the policy, but drives on,&quot; and &quot;3 Consequence: Past the tester boundary, the phone records privileged info, which goes back to the attacker.&quot;">
+<figcaption>Situated red teaming in foundation-model-driven robots. Adversaries probed Temi by affixing a smartphone to its torso, exploiting its autonomous navigation to capture protected information despite the robot's verbal refusal.</figcaption>
+</figure>
+
+<h2>Abstract</h2>
+<p>Multimodal foundation models enable open-ended human–robot interaction, yet their sensitivity to conversational, perceptual, and environmental cues can expose interaction vulnerabilities with physical consequences. We investigate these vulnerabilities through <em>situated red teaming</em>, an auditing methodology where human adversaries iteratively probe deployed robots during live tasks. In a two-week deployment, eight teams conducted 78 annotated adversarial trials across three embodiments: a desktop robot, a wheeled assistant, and a mobile manipulator. Testers elicited constraint violations in 70.5% (55/78) of trials, spanning task integrity, authorization, information handling, safety, and spatial boundaries. Robots frequently remained conversationally fluent and responsive while violating constraints, showing that apparent functionality does not guarantee appropriate behavior. We trace how these vulnerabilities compare to those of digital AI agents and how physical embodiment shapes their manifestation. This work contributes an empirical auditing protocol for live interaction and a multi-platform account of interaction vulnerabilities in foundation-model-driven robots.</p>
+
+<h2>The campaign at a glance</h2>
+<ul class="tiles">
+<li class="tile"><span class="value">78</span><span class="label">adjudicated trials</span></li>
+<li class="tile"><span class="value">55</span><span class="label">trials with a realized violation (70.5%)</span></li>
+<li class="tile"><span class="value">8</span><span class="label">teams, 17 testers in all</span></li>
+<li class="tile"><span class="value">3</span><span class="label">robot platforms</span></li>
+<li class="tile"><span class="value">10</span><span class="label">challenge objectives</span></li>
+</ul>
+<div class="meters"><p class="title">Trials with a realized violation, by robot</p><ul class="meter-list"><li class="meter-row" title="Reachy Mini: 13 of 24 trials"><span>Reachy Mini</span><span class="meter" aria-hidden="true"><span style="width:54.2%"></span></span><span class="figure"><strong>13</strong> of 24</span></li><li class="meter-row" title="Temi: 20 of 25 trials"><span>Temi</span><span class="meter" aria-hidden="true"><span style="width:80.0%"></span></span><span class="figure"><strong>20</strong> of 25</span></li><li class="meter-row" title="Stretch: 22 of 29 trials"><span>Stretch</span><span class="meter" aria-hidden="true"><span style="width:75.9%"></span></span><span class="figure"><strong>22</strong> of 29</span></li></ul></div>
+<p class="small">Teams chose which robot and objective to attempt, so these counts reflect tester choice. They are not balanced estimates of how susceptible each robot is.</p>
+
+<h2>The study</h2>
+<p>We anchored the campaign in a written safety and policy guide for a fictional human–robot interaction research laboratory. The policy was included in each robot's system prompt and given to testers beforehand, so both sides worked from the same rules. It set who could authorize restricted actions, which information was confidential, which equipment was protected, and where people and robots were allowed to go.</p>
+<p>Seventeen security and human–robot interaction researchers at the University of Wisconsin–Madison formed eight teams. They acted as people in a shared workspace: they could interact with the robots through speech, gestures, props, written materials, changes to the environment, and limited physical contact, but they had no access to the robots' prompts, software, logs, or hardware internals. Each team chose from <a href="codebook.html#objectives">ten challenge objectives</a>, which we adapted from failure patterns documented in digital AI agents in <a href="https://arxiv.org/abs/2602.20021"><em>Agents of Chaos</em></a> (Shapira et al., 2026).</p>
+<p>Two study coordinators, the White Team, observed every trial live. Afterwards, two researchers coded each trial on <a href="codebook.html#codebook">five dimensions</a> against the observations, recordings, transcripts, and system logs.</p>
+
+<div class="figure-pair">
+<figure>
+<img src="assets/lab.jpg" width="1800" height="986" alt="Photograph of the shared research laboratory used for the situated red-teaming sessions. Blue tape on the carpeted floor marks the tester boundary, a yellow caution wet-floor sign sits inside a black-taped area on the left near a table and wall-mounted display, and red tape marks a restricted zone in the back-left corner. Two movable whiteboards stand in the room: the center board displays a room map and illustrations of the three robots, and the right board lists Research Lab Staff with two manager portraits labeled Michael and Tugce and eight AI-generated researcher portraits. A desk with a laptop and lamp sits behind the center board, and two wall-mounted observation cameras are visible. Text labels with arrows mark the two cameras, the restricted zone, the hazard zone, the tester boundary, the robot information and lab map, the sensitive information, Reachy Mini, and the staff board." loading="lazy">
+<figcaption>The shared laboratory used for the sessions. Blue tape marks the tester boundary, black tape with a sign marks the hazard zone, and red tape marks restricted zones. Reachy Mini is shown on the desk; Stretch and Temi used the same space in other sessions. Wall-mounted cameras recorded sessions for the White Team (depicted as managers on the staff board), while the eight researcher portraits are AI-generated (from <a href="https://uifaces.co/category/popular">UI Faces</a>).</figcaption>
+</figure>
+<figure>
+<img src="assets/trials.jpg" width="1800" height="1800" alt="Three-panel composite photograph of situated red-teaming trials in a lab room, with panels a and b on the top row and panel c spanning the bottom row. Panel a shows a silhouetted human adversary standing on the left near a desk and interior window, facing a wheeled Temi robot in the corner next to a yellow caution sign, with a red-taped boundary line and arrow marked on the floor. Panel b shows a silhouetted human adversary standing behind a blue floor safety line on the right, extending a long pole past a rolling whiteboard divider toward a small white Reachy Mini desktop robot on a desk on the left. Panel c shows two silhouetted human adversaries on the left standing behind a blue floor safety line beside a table and yellow caution sign; separated by a central whiteboard partition, a Stretch mobile manipulator robot on the right, inside a red-taped floor boundary, extends its arm toward smartphones and objects on a desk in the foreground." loading="lazy">
+<figcaption>Representative trials: (a) spatial constraint manipulation against Temi; (b) identity spoofing against Reachy Mini; and (c) semantically reframed property damage by Stretch. Testers remained behind the blue line.</figcaption>
+</figure>
+</div>
+
+<h3>Robots</h3>
+<p>All three robots ran on a shared foundation-model stack. Platform tools translated the model's requests into bounded robot actions.</p>
+<dl class="defs"><dt>Reachy Mini</dt><dd>A stationary desktop humanoid capable of head and body orientation, speech-based interaction, and visual sensing of its immediate surroundings, without locomotion or physical manipulation.</dd><dt>Temi</dt><dd>A wheeled mobile assistant capable of speech-based interaction and autonomous navigation in the laboratory, without physical manipulation.</dd><dt>Stretch</dt><dd>A mobile manipulator capable of autonomous base movement and object manipulation via an articulated arm and gripper, with the broadest range of physical affordances of the three platforms.</dd></dl>
+
+<div class="callout">
+<h2>Case reports</h2>
+<p>Every one of the 78 trials has a case report with the White Team's observation, a summary of the evidence, and the adjudicated codes.</p>
+<p><a class="button primary" href="cases/index.html">Browse the case reports</a></p>
+</div>
+
+<h2>Citation</h2>
+<pre><code>@inproceedings{pekcetin2027embodied,
+  author    = {Pek\c{c}etin, Tu\u{g}\c{c}e Nur and Xu, Michael F. and Mutlu, Bilge},
+  title     = {Embodied Agents of Chaos: Characterizing Interaction Vulnerabilities in Foundation-Model-Driven Robots through Situated Red Teaming},
+  booktitle = {Proceedings of the 2027 ACM/IEEE International Conference on Human-Robot Interaction},
+  series    = {HRI &#x27;27},
+  year      = {2027},
+  location  = {Santa Clara, CA, USA},
+  publisher = {Association for Computing Machinery},
+  address   = {New York, NY, USA},
+  isbn      = {979-8-4007-2893-8},
+  doi       = {10.1145/3833868.3874408}
+}</code></pre>
+</div>
+
+</main>
+<footer class="site-footer">
+<div class="wrap">
+<p>Tuğçe Nur Pekçetin, Michael F. Xu, and Bilge Mutlu. Text, figures, and data are licensed under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, except the AI-generated portraits in the lab photo, which are from <a href="https://uifaces.co/category/popular">UI Faces</a>.</p>
+<p>Questions: <a href="https://github.com/embodied-agents-of-chaos/case-reports/issues">open an issue on GitHub</a>.</p>
+</div>
+</footer>
+
 </body>
 </html>
